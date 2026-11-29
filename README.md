@@ -2,8 +2,6 @@
 
 这是一个 Agent Skill，用于核验中文小说文本、拆解故事结构，并据此形成有证据依据、避免照搬原作的原创创作蓝图。
 
-本仓库现为 `large-chinese-text-integrity` 与 `novel-story-deconstruction` 的合并后续版本，Skill 名称为 `chinese-novel-analysis-blueprint`。
-
 ## 功能说明
 
 - **文本完整性核验：** 面向长篇或存在异常疑虑的 TXT，检查编码、章节结构、章号缺失/回退/重复、同号异文、空章及文本实际结束位置。区分标题索引异常与已证实的正文重复或剧情缺失。
