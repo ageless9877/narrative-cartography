@@ -1,31 +1,46 @@
 # 中文小说核验、拆解与原创蓝图
 
-Standalone Agent Skill for auditing Chinese novel text integrity, analyzing story structure, and producing an evidence-grounded, genuinely original writing blueprint.
+这是一个 Agent Skill，用于核验中文小说文本、拆解故事结构，并据此形成有证据依据、避免照搬原作的原创创作蓝图。
 
-## What it does
+本仓库现为 `large-chinese-text-integrity` 与 `novel-story-deconstruction` 的合并后续版本，Skill 名称为 `chinese-novel-analysis-blueprint`。
 
-This repository now contains the merged successor to `large-chinese-text-integrity` and `novel-story-deconstruction`: `chinese-novel-analysis-blueprint`.
+## 功能说明
 
-- **Text integrity checks:** For long or suspicious TXT sources, inspect encoding and chapter structure; report missing chapter labels, numbering regressions, repeated chapter numbers, same-number variants, empty chapters, and the actual text endpoint. Distinguish indexing anomalies from proven duplicate content or missing story material.
-- **Bounded reading and evidence:** Preserve source-line locations, use bounded sampling and chunking, and clearly separate indexing, sampling, full reading, and close analysis. Keep source files unchanged.
-- **Two-stage story analysis:** Build a quick structural map first, then revisit high-impact chapters to validate character arcs, causal chains, conflicts, clues, timeline, narrative choices, and unresolved questions.
-- **Original writing blueprint:** Abstract transferable story mechanisms and develop a new premise with different character motives and causal conditions rather than a renamed retelling.
-- **Scope and uncertainty controls:** Distinguish text facts, interpretation, and unknowns; report coverage honestly; avoid inventing missing endings or treating fictional details as real-world advice.
+- **文本完整性核验：** 面向长篇或存在异常疑虑的 TXT，检查编码、章节结构、章号缺失/回退/重复、同号异文、空章及文本实际结束位置。区分标题索引异常与已证实的正文重复或剧情缺失。
+- **有界读取与证据定位：** 保留源文件行号，通过分段读取和抽样控制长文处理范围；明确区分索引、抽样、完整阅读与重点精读，不修改原文件。
+- **两阶段故事拆解：** 先建立全书结构地图，再重点复读关键章节，核对人物弧光、因果链、冲突、伏笔、时间线、叙事选择和未解问题。
+- **原创创作蓝图：** 提炼可迁移的故事机制，重新设计人物动机和情节因果，形成新故事方案，而不是改名复述原作。
+- **范围与不确定性管理：** 区分文本事实、分析推断和未知项；如实说明覆盖范围，不臆造未见结局，也不把虚构设定当现实建议。
 
-## When to use
+## 适用场景
 
-Use for Chinese novel TXT/Markdown, chapters, or reliable synopses when the goal is text integrity review, story deconstruction, or an original-writing blueprint. For short or clearly bounded material, the integrity audit can be simplified. Large TXT files and suspected numbering/repetition/empty-chapter issues should receive the fuller audit before analysis.
+当你有中文小说 TXT/Markdown、章节或可靠梗概，并希望检查文本完整性、分析故事，或规划一部受启发但真正原创的新作时使用。
 
-## Files
+长篇 TXT，或存在章号异常、疑似重复收录、空章等情况时，建议先做完整性核验再进行故事拆解。短篇和范围明确的材料可以简化核验步骤。
 
-- `SKILL.md` — complete workflow, integrity-audit procedure, analysis stages, originality safeguards, optional conversion guidance, and verification checklist.
-- `LICENSE` — repository license.
+## 如何安装和使用
 
-## Optional long-TXT conversion
+**下载仓库文件不等于 Skill 已自动生效。** `SKILL.md` 是给 AI Agent 读取的指令，不是可独立运行的程序；使用它的 Agent/宿主必须支持 Agent Skills，并且需要将 Skill 安装或导入到宿主可识别的位置。
 
-If the host supports the `long-txt-to-markdown` Skill, it can be used to create a navigable Markdown index and chapter parts for large TXT inputs. It is optional: when unavailable or unsuitable, this Skill falls back to bounded reading and chunking. Do not scan both the original TXT and all converted parts redundantly unless conversion validation or an explicit integrity audit requires it.
+通常步骤如下（不同宿主的菜单名称和安装目录可能不同）：
 
-## Skill identity
+1. 下载本仓库 ZIP 并解压，或克隆本仓库。
+2. 将包含 `SKILL.md` 的整个项目目录复制到所用 Agent 的 Skills 目录；或者使用宿主提供的 Skill 导入/安装功能。
+3. 确认 `SKILL.md` 顶部的名称为 `chinese-novel-analysis-blueprint`，并在 Agent 的 Skill 管理界面启用它（若宿主要求手动启用）。
+4. 在对话中提供小说文件或章节，并说明希望进行完整性核验、故事拆解或原创蓝图规划。
 
-- Skill name: `chinese-novel-analysis-blueprint`
-- Repository name remains `novel-story-deconstruction` to preserve its existing GitHub URL.
+若宿主不支持 Agent Skills，直接下载文件不会让它自动获得此能力；可以把 `SKILL.md` 内容作为任务指引提供给兼容的 AI Agent，但具体效果取决于该 Agent 的文件读取和上下文能力。
+
+## 文件
+
+- `SKILL.md`：完整工作流程，包括文本完整性核验、故事分析、原创保护、可选转换说明和验收清单。
+- `LICENSE`：本仓库许可证。
+
+## 可选：大型 TXT 转 Markdown
+
+如果宿主也支持 `long-txt-to-markdown` Skill，可先将大型 TXT 转换为带目录和章节分片的 Markdown，再按需读取。该转换 Skill 不是必需依赖；不可用或不适合时，本 Skill 会采用有界读取和分块方式处理。除非需要验证转换结果或用户明确要求完整性审计，否则不要对原 TXT 和全部转换分片重复全量扫描。
+
+## 名称说明
+
+- Skill 名称：`chinese-novel-analysis-blueprint`
+- GitHub 仓库仍保留原名 `novel-story-deconstruction`，以维持现有仓库链接。
