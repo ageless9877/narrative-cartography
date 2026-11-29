@@ -1,11 +1,12 @@
 ---
-name: chinese-novel-analysis-blueprint
-version: 2.0.0
-description: 核验中文小说完整性，拆解剧情、人物、冲突与叙事并形成原创蓝图；完成后自动审计逻辑、事实、历史制度和文本问题，将有证据的总结写入同一份拆文报告，供后续检索复用。
+name: narrative-cartography
+version: 2.1.0
+display_name: 叙事勘典 · Narrative Cartography
+description: 一套中文小说叙事研究工具：核验文本版本、绘制结构与人物关系、审计逻辑与史实，并产出可复用的原创蓝图。
 tags: ["自习"]
 ---
 
-# 中文小说核验、拆解与原创蓝图
+# 叙事勘典 · Narrative Cartography
 
 ## When to Use
 

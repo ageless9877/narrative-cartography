@@ -1,8 +1,10 @@
-# 中文小说核验、拆解与原创蓝图
+# 叙事勘典 · Narrative Cartography
 
-这是一个 Agent Skill，用于核验中文小说文本、拆解故事结构、形成原创创作蓝图，并在拆文完成后自动进行逻辑与问题审计，将完整结果写入同一份可复用的拆文报告。
+**NARRATIVE CARTOGRAPHY — Structure, Evidence & Original Blueprints**
 
-当前版本：**2.0.0**。技能标识保持为 `chinese-novel-analysis-blueprint`。
+一套中文小说叙事研究 Agent Skill：核验文本版本，绘制剧情结构与人物关系，审计逻辑、事实与历史设定，并产出可复用的原创蓝图。
+
+当前版本：**2.1.0**。显示名称为 **叙事勘典 · Narrative Cartography**，技能标识为 `narrative-cartography`。
 
 ## 功能说明
 
@@ -29,7 +31,7 @@
 
 1. 下载本仓库 ZIP 并解压，或克隆本仓库。
 2. 将包含 `SKILL.md` 的整个项目目录复制到所用 Agent 的 Skills 目录；或者使用宿主提供的 Skill 导入/安装功能。
-3. 确认 `SKILL.md` 顶部的名称为 `chinese-novel-analysis-blueprint`，并在 Agent 的 Skill 管理界面启用它（若宿主要求手动启用）。
+3. 确认 `SKILL.md` 顶部的名称为 `narrative-cartography`，显示名称为“叙事勘典 · Narrative Cartography”，并在 Agent 的 Skill 管理界面启用它（若宿主要求手动启用）。
 4. 在对话中提供小说文件或章节，并说明希望进行完整性核验、故事拆解或原创蓝图规划。
 
 若宿主不支持 Agent Skills，直接下载文件不会让它自动获得此能力；可以把 `SKILL.md` 内容作为任务指引提供给兼容的 AI Agent，但具体效果取决于该 Agent 的文件读取和上下文能力。
@@ -44,9 +46,9 @@
 
 如果宿主也支持 `long-txt-to-markdown` Skill，可先将大型 TXT 转换为带目录和章节分片的 Markdown，再按需读取。该转换 Skill 不是必需依赖；不可用或不适合时，本 Skill 会采用有界读取和分块方式处理。除非需要验证转换结果或用户明确要求完整性审计，否则不要对原 TXT 和全部转换分片重复全量扫描。
 
-## Skill 名称
+## 技能名称
 
-`chinese-novel-analysis-blueprint`
+`narrative-cartography`
 
 ## 默认输出与保存位置
 
@@ -66,3 +68,9 @@
 - 默认保存完整拆文报告，不再因未指定常规保存位置而仅停留在聊天交付。
 - 补充章内／跨章异文重演检测、分片还原映射核验和事实／历史判错边界。
 - 保留源文不修改、有界读取、覆盖范围透明与原创保护要求。
+
+## 2.1.0 更新
+
+- 技能品牌升级为“叙事勘典 · Narrative Cartography”。
+- 将技术性旧标识更换为简短标识 `narrative-cartography`，并同步技能 frontmatter、安装说明和仓库名称。
+- 保留 2.0.0 的九维问题审计、同文件 Markdown 报告输出和后续调用索引能力。
