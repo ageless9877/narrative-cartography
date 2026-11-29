@@ -38,7 +38,6 @@
 
 如果宿主也支持 `long-txt-to-markdown` Skill，可先将大型 TXT 转换为带目录和章节分片的 Markdown，再按需读取。该转换 Skill 不是必需依赖；不可用或不适合时，本 Skill 会采用有界读取和分块方式处理。除非需要验证转换结果或用户明确要求完整性审计，否则不要对原 TXT 和全部转换分片重复全量扫描。
 
-## 名称说明
+## Skill 名称
 
-- Skill 名称：`chinese-novel-analysis-blueprint`
-- GitHub 仓库仍保留原名 `novel-story-deconstruction`，以维持现有仓库链接。
+`chinese-novel-analysis-blueprint`
